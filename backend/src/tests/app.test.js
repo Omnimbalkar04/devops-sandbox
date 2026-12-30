@@ -10,11 +10,21 @@ beforeEach(() => {
 });
 
 describe('Backend API Endpoints', () => {
+  // it('GET /api/health should return 200 OK', async () => {
+  //   const res = await request(app).get('/api/health');
+  //   expect(res.statusCode).toEqual(200);
+  //   expect(res.body.status).toBe('OK');
+  // });
+
   it('GET /api/health should return 200 OK', async () => {
-    const res = await request(app).get('/api/health');
-    expect(res.statusCode).toEqual(200);
-    expect(res.body.status).toBe('OK');
-  });
+  const res = await request(app).get('/api/health');
+
+  expect(res.statusCode).toEqual(200);
+  expect(res.body.status).toBe('OK');
+
+  // Intentional failure for CI experiment
+  expect(res.statusCode).toEqual(500);
+});
 
   it('GET /api/tasks should return a list of tasks', async () => {
     const res = await request(app).get('/api/tasks');
